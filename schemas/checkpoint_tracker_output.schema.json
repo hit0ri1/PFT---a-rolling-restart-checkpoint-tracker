@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Rolling Restart Checkpoint Tracker Output",
+  "type": "object",
+  "required": [
+    "checkpoint_tracker_schema_version",
+    "schema_family",
+    "run_id",
+    "checkpoint_id",
+    "network",
+    "current_batch_position",
+    "current_batch",
+    "verdict",
+    "reason_codes",
+    "metrics"
+  ],
+  "properties": {
+    "checkpoint_tracker_schema_version": {
+      "const": "1.0.0"
+    },
+    "schema_family": {
+      "const": "pft.rolling_restart_checkpoint_tracker_output"
+    },
+    "run_id": { "type": "string" },
+    "checkpoint_id": { "type": "string" },
+    "network": { "type": "string" },
+    "current_batch_position": { "type": "integer" },
+    "current_batch": { "type": "object" },
+    "next_batch": {
+      "type": ["object", "null"]
+    },
+    "verdict": {
+      "enum": ["continue_batch", "pause_rollout", "rollback_batch"]
+    },
+    "reason_codes": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "CURRENT_BATCH_HEALTHY",
+          "NO_NEXT_BATCH",
+          "QUORUM_RISK",
+          "SYNC_LOSS",
+          "PEER_LOSS",
+          "MISSING_SIGNAL"
+        ]
+      }
+    },
+    "metrics": {
+      "type": "object",
+      "required": [
+        "current_batch_sync_share",
+        "current_batch_peer_ratio",
+        "projected_live_voting_share",
+        "projected_live_sync_share",
+        "projected_live_peer_ratio"
+      ]
+    }
+  }
+}

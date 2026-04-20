@@ -1,0 +1,45 @@
+{
+  "checkpoint_id": "checkpoint-rollback-001",
+  "checkpoint_tracker_schema_version": "1.0.0",
+  "current_batch": {
+    "batch_id": "batch-02",
+    "validator_ids": [
+      "val-b",
+      "val-c"
+    ]
+  },
+  "current_batch_position": 1,
+  "decision_order": [
+    "require complete signals for current and next batch validators",
+    "rollback if the current batch has sync loss or peer loss after restart",
+    "simulate taking the next batch offline",
+    "pause if projected quorum, sync, or peer thresholds would be crossed",
+    "continue when the current batch is healthy and the next step stays above all floors"
+  ],
+  "generated_at": "2026-04-20T04:02:04+00:00",
+  "metrics": {
+    "current_batch_peer_ratio": 0.4,
+    "current_batch_sync_share": 0.5,
+    "projected_live_peer_ratio": 0.4,
+    "projected_live_sync_share": 0.6667,
+    "projected_live_voting_share": 0.75
+  },
+  "network": "testnet-a",
+  "next_batch": {
+    "batch_id": "batch-03",
+    "validator_ids": [
+      "val-d"
+    ]
+  },
+  "non_goal_notice": "This tracker emits replayable checkpoint verdicts only. It does not restart validators or modify network state.",
+  "reason_codes": [
+    "SYNC_LOSS"
+  ],
+  "reason_text": {
+    "SYNC_LOSS": "The current batch or the projected live set would fall below the configured sync floor."
+  },
+  "run_id": "demo-001",
+  "schema_family": "pft.rolling_restart_checkpoint_tracker_output",
+  "source_path": "fixtures\\replays\\rollback-trigger.json",
+  "verdict": "rollback_batch"
+}

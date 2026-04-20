@@ -1,0 +1,81 @@
+{
+  "schema_family": "pft.rolling_restart_checkpoint_tracker_input",
+  "schema_version": "1.0.0",
+  "checkpoint_id": "checkpoint-clean-001",
+  "network": "testnet-a",
+  "current_batch_position": 0,
+  "planned_restart_sequence": {
+    "batches": [
+      {
+        "batch_id": "batch-01",
+        "validator_ids": ["val-a", "val-b"]
+      },
+      {
+        "batch_id": "batch-02",
+        "validator_ids": ["val-c"]
+      },
+      {
+        "batch_id": "batch-03",
+        "validator_ids": ["val-d"]
+      }
+    ]
+  },
+  "validator_health_snapshots": {
+    "validators": [
+      {
+        "validator_id": "val-a",
+        "voting_power": 0.28,
+        "online": true,
+        "in_sync": true,
+        "peer_count": 9,
+        "expected_peer_count": 10,
+        "signals": {
+          "health_observed_at": "2026-04-20T08:00:00Z",
+          "peers_observed_at": "2026-04-20T08:00:05Z"
+        }
+      },
+      {
+        "validator_id": "val-b",
+        "voting_power": 0.24,
+        "online": true,
+        "in_sync": true,
+        "peer_count": 8,
+        "expected_peer_count": 10,
+        "signals": {
+          "health_observed_at": "2026-04-20T08:00:00Z",
+          "peers_observed_at": "2026-04-20T08:00:05Z"
+        }
+      },
+      {
+        "validator_id": "val-c",
+        "voting_power": 0.24,
+        "online": true,
+        "in_sync": true,
+        "peer_count": 9,
+        "expected_peer_count": 10,
+        "signals": {
+          "health_observed_at": "2026-04-20T08:00:00Z",
+          "peers_observed_at": "2026-04-20T08:00:05Z"
+        }
+      },
+      {
+        "validator_id": "val-d",
+        "voting_power": 0.24,
+        "online": true,
+        "in_sync": true,
+        "peer_count": 10,
+        "expected_peer_count": 10,
+        "signals": {
+          "health_observed_at": "2026-04-20T08:00:00Z",
+          "peers_observed_at": "2026-04-20T08:00:05Z"
+        }
+      }
+    ]
+  },
+  "stop_thresholds": {
+    "min_live_voting_share": 0.66,
+    "min_live_sync_share": 0.95,
+    "min_peer_ratio": 0.7,
+    "min_batch_peer_ratio": 0.7
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "run_ids": [
+    "demo-001",
+    "demo-002"
+  ],
+  "runs": [
+    {
+      "results": [
+        {
+          "fixture": "clean-rollout.json",
+          "output_path": "outputs\\clean-rollout_demo-001_decision.json",
+          "verdict": "continue_batch"
+        },
+        {
+          "fixture": "pause-for-risk.json",
+          "output_path": "outputs\\pause-for-risk_demo-001_decision.json",
+          "verdict": "pause_rollout"
+        },
+        {
+          "fixture": "rollback-trigger.json",
+          "output_path": "outputs\\rollback-trigger_demo-001_decision.json",
+          "verdict": "rollback_batch"
+        }
+      ],
+      "run_id": "demo-001"
+    },
+    {
+      "results": [
+        {
+          "fixture": "clean-rollout.json",
+          "output_path": "outputs\\clean-rollout_demo-002_decision.json",
+          "verdict": "continue_batch"
+        },
+        {
+          "fixture": "pause-for-risk.json",
+          "output_path": "outputs\\pause-for-risk_demo-002_decision.json",
+          "verdict": "pause_rollout"
+        },
+        {
+          "fixture": "rollback-trigger.json",
+          "output_path": "outputs\\rollback-trigger_demo-002_decision.json",
+          "verdict": "rollback_batch"
+        }
+      ],
+      "run_id": "demo-002"
+    }
+  ]
+}

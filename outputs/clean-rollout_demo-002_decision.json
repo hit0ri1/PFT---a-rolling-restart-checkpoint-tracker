@@ -1,0 +1,45 @@
+{
+  "checkpoint_id": "checkpoint-clean-001",
+  "checkpoint_tracker_schema_version": "1.0.0",
+  "current_batch": {
+    "batch_id": "batch-01",
+    "validator_ids": [
+      "val-a",
+      "val-b"
+    ]
+  },
+  "current_batch_position": 0,
+  "decision_order": [
+    "require complete signals for current and next batch validators",
+    "rollback if the current batch has sync loss or peer loss after restart",
+    "simulate taking the next batch offline",
+    "pause if projected quorum, sync, or peer thresholds would be crossed",
+    "continue when the current batch is healthy and the next step stays above all floors"
+  ],
+  "generated_at": "2026-04-20T04:02:04+00:00",
+  "metrics": {
+    "current_batch_peer_ratio": 0.8,
+    "current_batch_sync_share": 1.0,
+    "projected_live_peer_ratio": 0.8,
+    "projected_live_sync_share": 1.0,
+    "projected_live_voting_share": 0.76
+  },
+  "network": "testnet-a",
+  "next_batch": {
+    "batch_id": "batch-02",
+    "validator_ids": [
+      "val-c"
+    ]
+  },
+  "non_goal_notice": "This tracker emits replayable checkpoint verdicts only. It does not restart validators or modify network state.",
+  "reason_codes": [
+    "CURRENT_BATCH_HEALTHY"
+  ],
+  "reason_text": {
+    "CURRENT_BATCH_HEALTHY": "The current batch has recovered and remains above the batch health thresholds."
+  },
+  "run_id": "demo-002",
+  "schema_family": "pft.rolling_restart_checkpoint_tracker_output",
+  "source_path": "fixtures\\replays\\clean-rollout.json",
+  "verdict": "continue_batch"
+}
